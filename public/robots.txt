@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://santosh-koiri.com.np/sitemap.xml
