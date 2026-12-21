@@ -2,8 +2,8 @@
 window.SITE_CONFIG = {
   name: "Santosh Koiri",
   domain: "https://santosh-koiri.com.np",
-  email: "",
+  email: "kushwahaabhimanyu49@gmail.com",
   githubUrl: "https://github.com/LUV-KUSHWAHA",
-  linkedinUrl: "",
-  youtubeUrl: ""
+  linkedinUrl: "https://www.linkedin.com/in/santosh-mahato-koiri/",
+  youtubeUrl: "https://www.youtube.com/@StrangeButSmartOfficial"
 };
