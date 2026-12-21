@@ -43,11 +43,11 @@ I also enjoy working on AI-powered content creation, local AI tools, automation,
 ## Connect With Me
 
 - 🌐 **Website:** [santosh-koiri.com.np](https://santosh-koiri.com.np)
-- 💻 **GitHub:** [GitHub Profile](https://github.com/YOUR-GITHUB-USERNAME)
-- 💼 **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/)
+- 💻 **GitHub:** [GitHub Profile](https://github.com/LUV-KUSHWAHA/)
+- 💼 **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/santosh-mahato-koiri/)
 
 ---
 
-*Curiosity, turned into things that work.*
+_Curiosity, turned into things that work._
 
 © Santosh Koiri

@@ -1,13 +1,177 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thinking Local-First When Building with AI — Santosh Koiri</title><meta name="description" content="A practical look at local AI tools, trade-offs, privacy, reliability and workflow design."><meta name="theme-color" content="#f4f2eb">
-<link rel="canonical" href="https://santosh-koiri.com.np/article-local-first.html"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Santosh Koiri"><meta property="og:title" content="Thinking Local-First When Building with AI — Santosh Koiri"><meta property="og:description" content="A practical look at local AI tools, trade-offs, privacy, reliability and workflow design."><meta property="og:url" content="https://santosh-koiri.com.np/article-local-first.html"><meta property="og:image" content="https://santosh-koiri.com.np/assets/social-card.svg"><meta name="twitter:card" content="summary_large_image">
-</head><body>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img src="assets/mark.svg" alt=""><span>SANTOSH KOIRI<small>TECHNOLOGY · LEARNING · BUILDING</small></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="writing.html">Writing</a><a class="nav-cta" href="contact.html">Contact ↗</a></nav></div></header>
-<main class="container article-body"><span class="article-meta">AI tools · 4 min read · Learning note</span><h1>Thinking local-first when building with AI</h1><p class="dek">Running more of a workflow on your own computer can provide control and flexibility. It also asks you to think carefully about hardware, maintenance and quality.</p><div class="prose"><p>AI tools are often presented as a single destination: open a service, enter a prompt and receive an output. But a practical project usually involves more than one model call. It may include files, scripts, data, media, version control and repeated testing. That is where a local-first approach can be useful.</p><h2>What local-first means</h2><p>A local-first workflow keeps as much of the working environment on your own computer as makes sense. Source files, project data, scripts and selected models can live locally, while online services are used when they provide a clear advantage or are required for a particular task.</p><h2>Potential benefits</h2><ul><li><strong>Control:</strong> you can inspect files, scripts and intermediate outputs.</li><li><strong>Repeatability:</strong> a saved project can make it easier to reproduce a workflow.</li><li><strong>Privacy choices:</strong> local processing can reduce the need to send some data to external services, though every tool and integration still needs its own privacy review.</li><li><strong>Cost planning:</strong> once hardware is available, some repeated tasks may be run without per-request cloud fees.</li></ul><h2>The trade-offs are real</h2><p>Local models may be slower or less capable than hosted alternatives. Hardware memory and storage limit what can run comfortably. Updates, dependencies, drivers and backups become your responsibility. Some tasks still need an online service, and local execution does not automatically make a workflow secure or private.</p><h2>Design around the whole workflow</h2><p>Instead of asking only which model to install, map the full process. Identify inputs and outputs, keep project files organised, record model and tool versions, log failures, and make it easy to rerun a task. Separate the parts that need human review from routine steps that can be automated.</p><h2>A sensible starting point</h2><p>Begin with one repeatable task. Run it locally, record the output quality and time, note where the process breaks, and compare it with an online alternative when that comparison matters. Expand only after the workflow is reliable.</p><div class="article-callout">The best setup is not the most complicated one. It is the simplest workflow that meets the quality, cost, privacy and reliability requirements of the project.</div><p>That principle guides the way I’m developing my own AI-assisted creative workflows: keep the process understandable, test each stage and improve it gradually.</p></div></main>
-<footer class="site-footer"><div class="container"><div class="footer-main"><div class="footer-brand"><a class="brand" href="index.html"><img src="assets/mark.svg" alt=""><span style="color:#f3f0e7">SANTOSH KOIRI<small style="color:rgba(255,255,255,.54)">TECHNOLOGY · LEARNING · BUILDING</small></span></a><p>A personal space for projects, research notes and useful ideas from the world of technology.</p></div><div class="footer-nav"><div><a href="about.html">About</a><a href="projects.html">Projects</a><a href="research.html">Research</a></div><div><a href="writing.html">Writing</a><a href="contact.html">Contact</a><a href="sitemap.xml">Sitemap</a></div></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> Santosh Koiri</span><span>Made with curiosity · santosh-koiri.com.np</span></div></div></footer>
-<script src="assets/site-config.js"></script><script src="assets/site.js"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thinking Local-First When Building with AI — Santosh Koiri</title>
+    <meta
+      name="description"
+      content="A practical look at local AI tools, trade-offs, privacy, reliability and workflow design."
+    />
+    <meta name="theme-color" content="#f4f2eb" />
+    <link
+      rel="canonical"
+      href="https://santosh-koiri.com.np/article-local-first.html"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Santosh Koiri" />
+    <meta
+      property="og:title"
+      content="Thinking Local-First When Building with AI — Santosh Koiri"
+    />
+    <meta
+      property="og:description"
+      content="A practical look at local AI tools, trade-offs, privacy, reliability and workflow design."
+    />
+    <meta
+      property="og:url"
+      content="https://santosh-koiri.com.np/article-local-first.html"
+    />
+    <meta
+      property="og:image"
+      content="https://santosh-koiri.com.np/assets/social-card.svg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"
+          ><img src="assets/mark.svg" alt="" /><span
+            >SANTOSH KOIRI<small>TECHNOLOGY · LEARNING · BUILDING</small></span
+          ></a
+        ><button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="projects.html">Projects</a
+          ><a href="research.html">Research</a><a href="writing.html">Writing</a
+          ><a class="nav-cta" href="contact.html">Contact ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container article-body">
+      <span class="article-meta">AI tools · 4 min read · Learning note</span>
+      <h1>Thinking local-first when building with AI</h1>
+      <p class="dek">
+        Running more of a workflow on your own computer can provide control and
+        flexibility. It also asks you to think carefully about hardware,
+        maintenance and quality.
+      </p>
+      <div class="prose">
+        <p>
+          AI tools are often presented as a single destination: open a service,
+          enter a prompt and receive an output. But a practical project usually
+          involves more than one model call. It may include files, scripts,
+          data, media, version control and repeated testing. That is where a
+          local-first approach can be useful.
+        </p>
+        <h2>What local-first means</h2>
+        <p>
+          A local-first workflow keeps as much of the working environment on
+          your own computer as makes sense. Source files, project data, scripts
+          and selected models can live locally, while online services are used
+          when they provide a clear advantage or are required for a particular
+          task.
+        </p>
+        <h2>Potential benefits</h2>
+        <ul>
+          <li>
+            <strong>Control:</strong> you can inspect files, scripts and
+            intermediate outputs.
+          </li>
+          <li>
+            <strong>Repeatability:</strong> a saved project can make it easier
+            to reproduce a workflow.
+          </li>
+          <li>
+            <strong>Privacy choices:</strong> local processing can reduce the
+            need to send some data to external services, though every tool and
+            integration still needs its own privacy review.
+          </li>
+          <li>
+            <strong>Cost planning:</strong> once hardware is available, some
+            repeated tasks may be run without per-request cloud fees.
+          </li>
+        </ul>
+        <h2>The trade-offs are real</h2>
+        <p>
+          Local models may be slower or less capable than hosted alternatives.
+          Hardware memory and storage limit what can run comfortably. Updates,
+          dependencies, drivers and backups become your responsibility. Some
+          tasks still need an online service, and local execution does not
+          automatically make a workflow secure or private.
+        </p>
+        <h2>Design around the whole workflow</h2>
+        <p>
+          Instead of asking only which model to install, map the full process.
+          Identify inputs and outputs, keep project files organised, record
+          model and tool versions, log failures, and make it easy to rerun a
+          task. Separate the parts that need human review from routine steps
+          that can be automated.
+        </p>
+        <h2>A sensible starting point</h2>
+        <p>
+          Begin with one repeatable task. Run it locally, record the output
+          quality and time, note where the process breaks, and compare it with
+          an online alternative when that comparison matters. Expand only after
+          the workflow is reliable.
+        </p>
+        <div class="article-callout">
+          The best setup is not the most complicated one. It is the simplest
+          workflow that meets the quality, cost, privacy and reliability
+          requirements of the project.
+        </div>
+        <p>
+          That principle guides the way I’m developing my own AI-assisted
+          creative workflows: keep the process understandable, test each stage
+          and improve it gradually.
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="index.html"
+              ><img src="assets/mark.svg" alt="" /><span style="color: #f3f0e7"
+                >SANTOSH KOIRI<small style="color: rgba(255, 255, 255, 0.54)"
+                  >TECHNOLOGY · LEARNING · BUILDING</small
+                ></span
+              ></a
+            >
+            <p>
+              A personal space for projects, research notes and useful ideas
+              from the world of technology.
+            </p>
+          </div>
+          <div class="footer-nav">
+            <div>
+              <a href="about.html">About</a><a href="projects.html">Projects</a
+              ><a href="research.html">Research</a>
+            </div>
+            <div>
+              <a href="writing.html">Writing</a
+              ><a href="contact.html">Contact</a
+              ><a href="sitemap.xml">Sitemap</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Santosh Koiri</span
+          ><span>Made with curiosity · santosh-koiri.com.np</span>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/site-config.js"></script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>
